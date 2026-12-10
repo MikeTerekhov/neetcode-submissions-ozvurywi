@@ -1,18 +1,18 @@
 class Solution:
     def coinChange(self, coins: List[int], amount: int) -> int:
-        dp = [amount + 1] * (amount + 1)
-        # base case 0 ways to get 0 dp[0] = 0
+        dp = [float("inf")] * (amount + 1)
+
+        # base case
+        # one way to make 0
         dp[0] = 0
+        print(dp)
 
-        # coins = [1, 2, 3]
-        # amount = 5
-        # 1, 2, 3, 4, 5
-        # sol = 2 ( 2 + 3 )
-
-        for a in range(1, amount + 1):
+        for i in range(1, amount + 1):
             for c in coins:
-                if a - c >= 0:
-                    dp[a] = min(dp[a - c] + 1, dp[a])
+                if c <= i:
+                    dp[i] = min(dp[i], 1 + dp[i - c])
 
-        if dp[amount] == amount + 1:  return -1
-        else: return dp[amount]
+        if dp[amount] != float("inf"):
+            return dp[amount]
+        else:
+            return -1
