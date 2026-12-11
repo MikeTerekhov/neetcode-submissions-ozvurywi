@@ -1,25 +1,33 @@
 class Solution:
     def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
+        minH = []
         adj = collections.defaultdict(list)
 
         for u, v, w in times:
             adj[u].append((v, w))
 
-        minH = [] #[ path, node]
-        heapq.heappush(minH, [0, k])
+        # minH based on 
+        heapq.heappush(minH, (0, k))
 
         visit = set()
-        t = 0
+        res = 0
 
         while minH:
-            w1, n1 = heapq.heappop(minH)
-            if n1 in visit:
+            
+            cost, node = heapq.heappop(minH)
+            if node in visit:
                 continue
-            visit.add(n1)
-            t = max(w1, t)
+            visit.add(node)
 
-            for n2, w2 in adj[n1]:
-                if n2 not in visit:
-                    heapq.heappush(minH, [w1 + w2, n2])
+            res = max(res, cost)
 
-        return t if len(visit) == n else -1
+            for nei, w in adj[node]:
+                if nei in visit:
+                    continue
+                heapq.heappush(minH, (w + cost, nei))
+
+        if len(visit) == n:
+            return res
+        else:
+            return -1
+
