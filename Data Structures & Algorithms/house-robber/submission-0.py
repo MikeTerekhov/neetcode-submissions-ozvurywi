@@ -1,12 +1,12 @@
 class Solution:
     def rob(self, nums: List[int]) -> int:
-        rob1, rob2 = 0, 0
-
-        # [rob1, rob2, n, n + 1, n + 2, ....]
+        # [r1 r2 n n+1]
+        # cannot rob adj
+        r1 = 0
+        r2 = 0
         for n in nums:
-            temp = max(n + rob1, rob2)
-            rob1 = rob2
-            rob2 = temp
+            tmp = max(n + r1, r2)
+            r1 = r2
+            r2 = tmp
 
-        return rob2
-
+        return r2
