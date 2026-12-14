@@ -1,25 +1,29 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
-        adj = { i : [] for i  in range(numCourses)}
-        path = set()
+        # crs -> [pres]
+        preMap = { i : [] for i in range(numCourses) }
 
-        for crc, pre in prerequisites:
-            adj[crc].append(pre)
+        for crs, pre in prerequisites:
+            preMap[crs].append(pre)
+
+        # current dfs path
+        visit = set()
 
         def dfs(crs):
-            if crs in path:
+            if crs in visit:
                 return False
-            if adj[crs] == []:
+            if preMap[crs] == []:
                 return True
+            visit.add(crs)
 
-            path.add(crs)
-            for pre in adj[crs]:
+            for pre in preMap[crs]:
                 if not dfs(pre): return False
-
-            path.remove(crs)
-            adj[crs] = []
+            
+            visit.remove(crs)
+            preMap[crs] = []
             return True
-
+        
         for crs in range(numCourses):
             if not dfs(crs): return False
+
         return True
