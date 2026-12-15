@@ -11,22 +11,17 @@ class Solution:
         start = sorted([i.start for i in intervals])
         end = sorted([i.end for i in intervals])
 
-        count = 0
         res = 0
-        # pointers to iterate over SORTED start and end arrays
+        count = 0
         s, e = 0, 0
 
         while s < len(intervals):
-            # this is the case that a meeting overlaps and starts before meeting ends
-            # increment start
             if start[s] < end[e]:
-                s += 1
                 count += 1
+                s += 1
             else:
-                # no overlap
-                e += 1
                 count -= 1
-            
+                e += 1
             res = max(res, count)
 
         return res
