@@ -1,34 +1,27 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
-        if not grid:
-            return 0
+        ROWS, COLS = len(grid), len(grid[0])
 
-        rows, cols = len(grid), len(grid[0])
         visit = set()
-        islands = 0
-        q = []
+        res = 0
 
-        def bfs(r, c):
-            q = collections.deque()
+        def dfs(r, c):
+            if r < 0 or c < 0 or r == ROWS or c == COLS or (r, c) in visit or grid[r][c] == "0":
+                return 0
+            
             visit.add((r, c))
-            q.append((r, c))
 
-            while q:
-                row, col = q.popleft()
-                # add neighbors
-                dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]]
-                for dx, dy in dirs:
-                    nr = row + dx
-                    nc = col + dy
-                    if nr in range(rows) and nc in range(cols) and grid[nr][nc] == "1" and (nr, nc) not in visit:
-                        q.append((nr, nc))
-                        visit.add((nr, nc))
-                
-        for r in range(rows):
-            for c in range(cols):
-                if grid[r][c] == "1" and (r, c) not in visit:
-                    bfs(r, c)
-                    islands += 1
-                    visit.add((r, c))
+            dfs(r + 1, c)
+            dfs(r - 1, c)
+            dfs(r, c + 1)
+            dfs(r, c - 1)
 
-        return islands
+            return 1
+            
+
+
+        for r in range(ROWS):
+            for c in range(COLS):
+                res += dfs(r, c)
+
+        return res
