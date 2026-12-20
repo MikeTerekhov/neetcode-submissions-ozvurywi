@@ -8,10 +8,8 @@ class Solution:
 
         while l < r:
             temp = s[l]
-            temp2 = s[r]
+            s[l] = s[r]
             s[r] = temp
-            s[l] = temp2
             l += 1
             r -= 1
-            
-        return s
+
