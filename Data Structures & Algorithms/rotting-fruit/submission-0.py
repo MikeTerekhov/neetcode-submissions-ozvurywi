@@ -1,36 +1,26 @@
 class Solution:
     def orangesRotting(self, grid: List[List[int]]) -> int:
-        visit = set()
-        ROWS = len(grid)
-        COLS = len(grid[0])
+        q = collections.deque()
         fresh = 0
-        time = 0
-        q = deque()
-
-        for i in range(ROWS):
-            for j in range(COLS):
-                if grid[i][j] == 1:
+        rows, cols = len(grid), len(grid[0])
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == 1:
                     fresh += 1
-                elif grid[i][j] == 2:
-                    visit.add((i, j))
-                    q.append([i, j])
+                elif grid[r][c] == 2:
+                    q.append((r, c))
 
-       
-        dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+        time = 0
+        dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
         while q and fresh > 0:
-            for i in range(len(q)):
+            for _ in range(len(q)):
                 r, c = q.popleft()
-                for dx, dy in dirs:
-                    nx, ny = r + dx, c + dy
-                    if nx < 0 or ny < 0 or nx == ROWS or ny == COLS or (nx, ny) in visit:
-                        continue
-                    if grid[nx][ny] == 1:
-                        grid[nx][ny] = 2
+                for dr, dc in dirs:
+                    nr, nc = r + dr, c + dc
+                    if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                        grid[nr][nc] = 2
                         fresh -= 1
-                        q.append((nx, ny))
-
-                    visit.add((nx, ny))
+                        q.append((nr, nc))
             time += 1
-
 
         return time if fresh == 0 else -1
